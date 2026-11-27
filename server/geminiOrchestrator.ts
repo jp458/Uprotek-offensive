@@ -18,8 +18,41 @@ function getGeminiClient(): GoogleGenAI {
   });
 }
 
-function getGeminiModel(): string {
-  return process.env.GEMINI_MODEL?.trim() || 'gemini-4-hydrogen';
+export function resolveCandidateModels(env: NodeJS.ProcessEnv = process.env): string[] {
+  const preferred = env.GEMINI_MODEL?.trim();
+  const defaults = env.VERCEL
+    ? ['gemini-3.8-flash', 'gemini-4-hydrogen']
+    : ['gemini-4-hydrogen', 'gemini-3.8-flash'];
+  return Array.from(new Set(preferred ? [preferred, ...defaults] : defaults));
+}
+
+function isModelUnavailableError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err);
+  return (
+    msg.includes('NOT_FOUND') ||
+    msg.includes('404') ||
+    msg.includes('no longer available') ||
+    msg.includes('not found for API version')
+  );
+}
+
+async function generateWithModelFallback(
+  ai: GoogleGenAI,
+  request: Omit<Parameters<GoogleGenAI['models']['generateContent']>[0], 'model'>
+) {
+  const candidates = resolveCandidateModels();
+  let lastError: unknown;
+  for (const model of candidates) {
+    try {
+      return await ai.models.generateContent({ ...request, model });
+    } catch (err) {
+      lastError = err;
+      if (!isModelUnavailableError(err)) {
+        throw err;
+      }
+    }
+  }
+  throw lastError;
 }
 
 export async function generateGuidedTestPlan(params: {
@@ -44,8 +77,7 @@ Contraintes strictes :
 - Respecter strictement le niveau d'intrusion (${params.mission.intrusionLevel}). Si niveau <= 2, ne pas proposer d'exploitation.
 - Produire 5 à 7 étapes concrètes, directement influencées par la consigne libre de l'expert, en français professionnel direct sans jargon marketing.`;
 
-  const response = await ai.models.generateContent({
-    model: getGeminiModel(),
+  const response = await generateWithModelFallback(ai, {
     contents: prompt,
     config: {
       responseMimeType: 'application/json',
@@ -167,8 +199,7 @@ Règles strictes :
 - Si aucun constat n'est encore validé, dis-le honnêtement sans inventer de vulnérabilité.
 - Fournis : executiveSummary (2 paragraphes max sans jargon inutile), positivePoints (2 à 4 points concrets), limitations (2 à 3 limites honnêtes liées au périmètre et au moteur).`;
 
-  const response = await ai.models.generateContent({
-    model: getGeminiModel(),
+  const response = await generateWithModelFallback(ai, {
     contents: prompt,
     config: {
       responseMimeType: 'application/json',

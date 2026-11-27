@@ -259,4 +259,16 @@ test('Isolated collaborator admin (ownWorkspacesOnly) is restricted to its own w
   assert.ok(resolveDataDir({ VERCEL: '1' }).endsWith('uprotek-data'));
 });
 
+test('Gemini candidate model resolution defaults cleanly and keeps fallback order', async () => {
+  const { resolveCandidateModels } = await import('./geminiOrchestrator.js');
+  assert.deepEqual(resolveCandidateModels({ VERCEL: '1' }), ['gemini-3.8-flash', 'gemini-4-hydrogen']);
+  assert.deepEqual(resolveCandidateModels({}), ['gemini-4-hydrogen', 'gemini-3.8-flash']);
+  assert.deepEqual(resolveCandidateModels({ VERCEL: '1', GEMINI_MODEL: 'gemini-2.5-flash' }), [
+    'gemini-2.5-flash',
+    'gemini-3.8-flash',
+    'gemini-4-hydrogen',
+  ]);
+});
+
+
 
