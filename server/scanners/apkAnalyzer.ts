@@ -1,8 +1,8 @@
 import AdmZip from 'adm-zip';
 import crypto from 'node:crypto';
-import type { Finding } from '../../src/types';
-import { calculateCvssV40Score } from '../../src/utils/cvss';
-import { getVerifiedCwe } from '../knowledgeBase';
+import type { Finding } from '../../src/types.js';
+import { calculateCvssV40Score } from '../../src/utils/cvss.js';
+import { getVerifiedCwe } from '../knowledgeBase.js';
 
 export interface ApkAnalysisResult {
   fileName: string;

@@ -1,4 +1,4 @@
-import type { AuthorizationForm } from '../src/types';
+import type { AuthorizationForm } from '../src/types.js';
 
 export interface ScopeCheckResult {
   allowed: boolean;

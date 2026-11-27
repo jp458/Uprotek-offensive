@@ -1,4 +1,4 @@
-import type { PlaybookCheckState, RecommendationTemplate, WorkerConnector } from '../src/types';
+import type { PlaybookCheckState, RecommendationTemplate, WorkerConnector } from '../src/types.js';
 
 export interface VerifiedCweEntry {
   id: string;

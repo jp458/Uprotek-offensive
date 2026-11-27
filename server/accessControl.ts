@@ -1,4 +1,4 @@
-import type { UserAccount } from '../src/types';
+import type { UserAccount } from '../src/types.js';
 
 export function hasWorkspaceAccess(
   user: Pick<UserAccount, 'role' | 'assignedWorkspaceIds' | 'ownWorkspacesOnly'>,

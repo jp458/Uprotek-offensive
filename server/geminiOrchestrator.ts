@@ -1,6 +1,6 @@
 import { GoogleGenAI, Type } from '@google/genai';
-import type { Finding, Language, Mission, TestPlanStep } from '../src/types';
-import { VERIFIED_CWE_REGISTRY } from './knowledgeBase';
+import type { Finding, Language, Mission, TestPlanStep } from '../src/types.js';
+import { VERIFIED_CWE_REGISTRY } from './knowledgeBase.js';
 
 function getGeminiClient(): GoogleGenAI {
   if (!process.env.GEMINI_API_KEY) {

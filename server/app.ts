@@ -6,7 +6,7 @@ import {
   hasWorkspaceAccess,
   resolveInternalBaseUrl,
   usesGlobalStats,
-} from './accessControl';
+} from './accessControl.js';
 import {
   decryptForWorkspace,
   encryptForWorkspace,
@@ -15,25 +15,25 @@ import {
   verifyAuditChain,
   verifyPassword,
   verifySessionToken,
-} from './crypto';
-import { generateExecutiveReportProse, generateGuidedTestPlan } from './geminiOrchestrator';
+} from './crypto.js';
+import { generateExecutiveReportProse, generateGuidedTestPlan } from './geminiOrchestrator.js';
 import {
   INITIAL_PLAYBOOK_BY_TYPE,
   VERIFIED_CWE_REGISTRY,
   WORKER_CONNECTORS,
   getVerifiedCwe,
   isVerifiedCwe,
-} from './knowledgeBase';
+} from './knowledgeBase.js';
 import {
   generateDocxBuffer,
   generateHtmlReport,
   generatePdfBuffer,
   generateSarifJson,
-} from './reportGenerator';
-import { analyzeApkBuffer, buildSampleVulnerableApkBuffer } from './scanners/apkAnalyzer';
-import { runCopilotRequest, runScopedWebInspection } from './scanners/webScanner';
-import { isAuthorizationComplete, validateTargetScope } from './scopeEngine';
-import { store, type StoredUser } from './store';
+} from './reportGenerator.js';
+import { analyzeApkBuffer, buildSampleVulnerableApkBuffer } from './scanners/apkAnalyzer.js';
+import { runCopilotRequest, runScopedWebInspection } from './scanners/webScanner.js';
+import { isAuthorizationComplete, validateTargetScope } from './scopeEngine.js';
+import { store, type StoredUser } from './store.js';
 import type {
   AuthorizationForm,
   ClientAsset,
@@ -43,8 +43,8 @@ import type {
   Mission,
   PublishedReport,
   UserAccount,
-} from '../src/types';
-import { calculateCvssV31Score, calculateCvssV40Score, parseCvssV40Vector } from '../src/utils/cvss';
+} from '../src/types.js';
+import { calculateCvssV31Score, calculateCvssV40Score, parseCvssV40Vector } from '../src/utils/cvss.js';
 
 dotenv.config();
 

@@ -7,7 +7,7 @@ import type {
   Language,
   Mission,
   PublishedReport,
-} from '../src/types';
+} from '../src/types.js';
 
 interface ReportBundle {
   workspace: ClientWorkspace;

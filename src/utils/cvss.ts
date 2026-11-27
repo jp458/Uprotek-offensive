@@ -1,4 +1,4 @@
-import type { FindingSeverity } from '../types';
+import type { FindingSeverity } from '../types.js';
 
 export interface CvssMetricsV31 {
   AV: 'N' | 'A' | 'L' | 'P';

@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { AuditLogEntry } from '../src/types';
+import type { AuditLogEntry } from '../src/types.js';
 
 // In-memory runtime fallback secrets (never hardcoded literals, never written to files)
 const RUNTIME_SESSION_SECRET = crypto.randomBytes(32);

@@ -14,14 +14,14 @@ import type {
   ScenarioTemplate,
   UserAccount,
   VaultSecret,
-} from '../src/types';
-import { computeAuditHash, encryptForWorkspace } from './crypto';
+} from '../src/types.js';
+import { computeAuditHash, encryptForWorkspace } from './crypto.js';
 import {
   DEFAULT_RECOMMENDATION_TEMPLATES,
   INITIAL_PLAYBOOK_BY_TYPE,
   getVerifiedCwe,
-} from './knowledgeBase';
-import { calculateCvssV40Score } from '../src/utils/cvss';
+} from './knowledgeBase.js';
+import { calculateCvssV40Score } from '../src/utils/cvss.js';
 
 export interface StoredUser extends UserAccount {
   passwordHash?: string;
@@ -559,14 +559,26 @@ function createInitialState(): DatabaseState {
 
 class PersistentStore {
   private state: DatabaseState;
+  private dataDir: string;
+  private dbPath: string;
 
   constructor() {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+    this.dataDir = DATA_DIR;
+    this.dbPath = DB_PATH;
+    try {
+      if (!fs.existsSync(this.dataDir)) {
+        fs.mkdirSync(this.dataDir, { recursive: true });
+      }
+    } catch {
+      this.dataDir = path.join(os.tmpdir(), 'uprotek-data');
+      this.dbPath = path.join(this.dataDir, 'uprotek-db.json');
+      if (!fs.existsSync(this.dataDir)) {
+        fs.mkdirSync(this.dataDir, { recursive: true });
+      }
     }
-    if (fs.existsSync(DB_PATH)) {
+    if (fs.existsSync(this.dbPath)) {
       try {
-        const raw = fs.readFileSync(DB_PATH, 'utf8');
+        const raw = fs.readFileSync(this.dbPath, 'utf8');
         this.state = JSON.parse(raw) as DatabaseState;
       } catch {
         this.state = createInitialState();
@@ -583,7 +595,16 @@ class PersistentStore {
   }
 
   save(): void {
-    fs.writeFileSync(DB_PATH, JSON.stringify(this.state, null, 2), 'utf8');
+    try {
+      fs.writeFileSync(this.dbPath, JSON.stringify(this.state, null, 2), 'utf8');
+    } catch {
+      this.dataDir = path.join(os.tmpdir(), 'uprotek-data');
+      this.dbPath = path.join(this.dataDir, 'uprotek-db.json');
+      if (!fs.existsSync(this.dataDir)) {
+        fs.mkdirSync(this.dataDir, { recursive: true });
+      }
+      fs.writeFileSync(this.dbPath, JSON.stringify(this.state, null, 2), 'utf8');
+    }
   }
 
   appendAudit(entry: Omit<AuditLogEntry, 'id' | 'prevHash' | 'entryHash'>): AuditLogEntry {

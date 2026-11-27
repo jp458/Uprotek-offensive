@@ -5,11 +5,11 @@ import {
   decryptForWorkspace,
   encryptForWorkspace,
   verifyAuditChain,
-} from './crypto';
-import { buildSampleVulnerableApkBuffer, analyzeApkBuffer } from './scanners/apkAnalyzer';
-import { validateTargetScope } from './scopeEngine';
-import type { AuditLogEntry, AuthorizationForm } from '../src/types';
-import { calculateCvssV31Score, calculateCvssV40Score } from '../src/utils/cvss';
+} from './crypto.js';
+import { buildSampleVulnerableApkBuffer, analyzeApkBuffer } from './scanners/apkAnalyzer.js';
+import { validateTargetScope } from './scopeEngine.js';
+import type { AuditLogEntry, AuthorizationForm } from '../src/types.js';
+import { calculateCvssV31Score, calculateCvssV40Score } from '../src/utils/cvss.js';
 
 const VALID_AUTH: AuthorizationForm = {
   clientLegalName: 'IvoirePay SA',
@@ -187,7 +187,7 @@ test('APK static analyzer detects debuggable, allowBackup, hardcoded secret, cle
 
 test('CWE helper catalog and mission formatters provide junior-friendly labels', async () => {
   const { CWE_HELP_CATALOG, formatMissionStatus, formatMissionType, getCweHelp } = await import(
-    '../src/utils/cweLabels'
+    '../src/utils/cweLabels.js'
   );
   assert.ok(CWE_HELP_CATALOG.length >= 18);
   const bola = getCweHelp('cwe-639');
@@ -200,8 +200,8 @@ test('CWE helper catalog and mission formatters provide junior-friendly labels',
 
 test('Isolated collaborator admin (ownWorkspacesOnly) is restricted to its own workspaces and sub-users', async () => {
   const { canManageTargetUser, hasWorkspaceAccess, resolveInternalBaseUrl, usesGlobalStats } =
-    await import('./accessControl');
-  const { resolveDataDir } = await import('./store');
+    await import('./accessControl.js');
+  const { resolveDataDir } = await import('./store.js');
 
   const globalLead = {
     id: 'usr-lead',

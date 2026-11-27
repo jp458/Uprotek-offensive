@@ -1,9 +1,9 @@
 import dns from 'node:dns/promises';
 import tls from 'node:tls';
-import type { ActionLogEntry, AuthorizationForm, Finding, HttpExchangeEvidence } from '../../src/types';
-import { calculateCvssV40Score } from '../../src/utils/cvss';
-import { getVerifiedCwe } from '../knowledgeBase';
-import { validateTargetScope } from '../scopeEngine';
+import type { ActionLogEntry, AuthorizationForm, Finding, HttpExchangeEvidence } from '../../src/types.js';
+import { calculateCvssV40Score } from '../../src/utils/cvss.js';
+import { getVerifiedCwe } from '../knowledgeBase.js';
+import { validateTargetScope } from '../scopeEngine.js';
 
 export interface WebReconResult {
   targetUrl: string;
